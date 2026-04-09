@@ -1,56 +1,57 @@
-# Welcome to your Expo app 👋
+# Matiks - Post-Game Score Reveal
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Animated score reveal screen for a multiplayer math duel app, built with React Native (Expo) and Reanimated 3.
 
-## Get started
+## Demo & APK
 
-1. Install dependencies
+[Demo Video & APK Download](https://drive.google.com/drive/folders/1kFK18zYth0Fk398MW5uOJ2PdGEOPv6Fy?usp=sharing)
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+1. **Score Counter** - Animated tick-up from 0 to final score with overshoot
+2. **Combo Streak Badge** - Bounce-in entry (scale 0 -> 1.15 -> 1.0) + looping flame pulse
+3. **Rank Reveal** - Slide-up with fade, staggered 200ms after score completes
+4. **Share Button** - Looping diagonal shimmer + press scale feedback
+5. **Confetti Burst (Bonus)** - Skia canvas particle system with randomized trajectory, rotation, and fade-out
 
-   ```bash
-   npx expo start
-   ```
+## Tech Stack
 
-In the output, you'll find options to open the app in a
+- React Native (Expo SDK 55)
+- Reanimated 4 (v3-compatible APIs)
+- @shopify/react-native-skia (confetti)
+- TypeScript (strict mode)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Reanimated APIs Used
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+`useSharedValue`, `useAnimatedStyle`, `useAnimatedReaction`, `useDerivedValue`, `useAnimatedProps`, `withSpring`, `withTiming`, `withSequence`, `withRepeat`, `withDelay`
 
-## Get a fresh project
+## Project Structure
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+  app/
+    _layout.tsx
+    index.tsx
+  components/
+    ScoreCounter.tsx
+    ComboBadge.tsx
+    RankReveal.tsx
+    ShareButton.tsx
+    ConfettiCanvas.tsx
+  hooks/
+    useScoreAnimation.ts
+    useShimmer.ts
+  constants/
+    theme.ts
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Run Locally
 
-### Other setup steps
+```bash
+pnpm install
+node node_modules/@shopify/react-native-skia/scripts/install-skia.mjs
+pnpm exec expo prebuild --clean
+pnpm exec expo run:android
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Requires Android SDK and NDK installed.
